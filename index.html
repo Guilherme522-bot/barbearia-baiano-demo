@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barbearia Baiano Dú Corte | Passo Fundo - RS</title>
+  <meta name="description" content="Corte masculino, barba e acabamento impecável na Av. do Barão, 615 - Boqueirão, Passo Fundo. Nota 5,0 no Google. Agende pelo WhatsApp!" />
+  <style>
+    :root {
+      --bg-dark: #0f0f0f;
+      --bg-card: #181818;
+      --text-main: #f5f5f5;
+      --text-muted: #b0b0b0;
+      --gold: #d4af37;
+      --gold-hover: #b8952a;
+      --whatsapp: #25d366;
+      --whatsapp-hover: #1ebe5d;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* Cabeçalho */
+    header {
+      background-color: #0a0a0a;
+      border-bottom: 1px solid #262626;
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .btn-header {
+      background-color: var(--whatsapp);
+      color: #000;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .btn-header:hover {
+      background-color: var(--whatsapp-hover);
+    }
+
+    /* Hero / Primeira Dobra */
+    .hero {
+      padding: 70px 0 60px;
+      text-align: center;
+      background: radial-gradient(circle at top, #1f1b10 0%, var(--bg-dark) 70%);
+    }
+
+    .badge-google {
+      display: inline-block;
+      background-color: rgba(212, 175, 55, 0.15);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 620px;
+      margin: 0 auto 30px;
+    }
+
+    .btn-cta {
+      display: inline-block;
+      background-color: var(--whatsapp);
+      color: #051b0d;
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding: 16px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.25);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .btn-cta:hover {
+      background-color: var(--whatsapp-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Seções Gerais */
+    section {
+      padding: 55px 0;
+      border-top: 1px solid #1f1f1f;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      color: var(--gold);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 35px;
+      font-size: 0.95rem;
+    }
+
+    /* Tabela de Serviços */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background-color: var(--bg-card);
+      border: 1px solid #292929;
+      border-radius: 10px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .price-tag {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    /* Avaliações */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .review-card {
+      background-color: var(--bg-card);
+      border-left: 4px solid var(--gold);
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .stars {
+      color: #fbbf24;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .review-text {
+      font-style: italic;
+      color: #e2e2e2;
+      margin-bottom: 10px;
+    }
+
+    .review-author {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Localização e Horários */
+    .location-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      background-color: var(--bg-card);
+      padding: 25px;
+      border-radius: 12px;
+      border: 1px solid #292929;
+    }
+
+    .info-list p {
+      margin-bottom: 14px;
+      font-size: 1rem;
+    }
+
+    .info-list strong {
+      color: var(--gold);
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 250px;
+      border: 0;
+      border-radius: 8px;
+    }
+
+    /* Rodapé */
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      border-top: 1px solid #1f1f1f;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+      .location-box {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-flex">
+      <div class="logo">Baiano Dú Corte</div>
+      <a href="https://wa.me/5554999143739?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Barbearia%20Baiano%20D%C3%BA%20Corte%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" class="btn-header">Agendar Agora</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Primeira Dobra -->
+    <section class="hero">
+      <div class="container">
+        <div class="badge-google">★★★★★ 5,0 no Google (28 avaliações)</div>
+        <h1>Estilo, precisão e respeito no coração do <span>Boqueirão</span></h1>
+        <p>Atendimento de primeira para você sair com o visual renovado. Garanta seu horário sem espera diretamente pelo nosso WhatsApp.</p>
+        <a href="https://wa.me/5554999143739?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20Baiano%20D%C3%BA%20Corte." target="_blank" class="btn-cta">
+          Agendar pelo WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos">
+      <div class="container">
+        <h2 class="section-title">Nossos Serviços</h2>
+        <p class="section-subtitle">Valores ilustrativos — consulte opções e combos direto no WhatsApp</p>
+        <div class="services-grid">
+          <div class="service-card">
+            <div>
+              <h3>Corte Masculino</h3>
+              <p>Degradê, social, navalhado ou tesoura com acabamento limpo e alinhado.</p>
+            </div>
+            <div class="price-tag">R$ 35,00</div>
+          </div>
+          <div class="service-card">
+            <div>
+              <h3>Barba Completa</h3>
+              <p>Alinhamento na navalha, hidratação e cuidado para um visual impecável.</p>
+            </div>
+            <div class="price-tag">R$ 25,00</div>
+          </div>
+          <div class="service-card">
+            <div>
+              <h3>Combo Corte + Barba</h3>
+              <p>O pacote completo para renovar o visual em uma única sessão.</p>
+            </div>
+            <div class="price-tag">R$ 55,00</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Avaliações -->
+    <section id="avaliacoes">
+      <div class="container">
+        <h2 class="section-title">O que dizem nossos clientes</h2>
+        <p class="section-subtitle">Nota máxima 5,0 estrelas nas avaliações do Google Maps</p>
+        <div class="reviews-grid">
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p class="review-text">"Recomendo o estabelecimento com total confiança."</p>
+            <span class="review-author">— Avaliação verificada no Google</span>
+          </div>
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p class="review-text">"Excelente atendimento, ambiente agradável e corte na régua. Melhor do Boqueirão!"</p>
+            <span class="review-author">— Cliente Google Maps</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Localização -->
+    <section id="localizacao">
+      <div class="container">
+        <h2 class="section-title">Onde Estamos</h2>
+        <p class="section-subtitle">Fácil acesso no bairro Boqueirão em Passo Fundo</p>
+        <div class="location-box">
+          <div class="info-list">
+            <p><strong>Endereço:</strong><br>Av. do Barão, 615 – Boqueirão, Passo Fundo – RS, 99030-040</p>
+            <p><strong>Horário de Atendimento:</strong><br>A partir das 09:00 (consulte horários disponíveis no WhatsApp)</p>
+            <p><strong>Telefone / WhatsApp:</strong><br>(54) 99914-3739</p>
+            <a href="https://wa.me/5554999143739?text=Ol%C3%A1!%20Gostaria%20de%20saber%20os%20hor%C3%A1rios%20dispon%C3%ADveis%20hoje." target="_blank" class="btn-header" style="display:inline-block; margin-top:10px;">Chamar no WhatsApp</a>
+          </div>
+          <div class="map-frame">
+            <iframe 
+              src="https://www.google.com/maps?q=Av.+do+Bar%C3%A3o,+615+-+Boqueir%C3%A3o,+Passo+Fundo+-+RS&output=embed" 
+              allowfullscreen="" 
+              loading="lazy">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Barbearia Baiano Dú Corte – Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
